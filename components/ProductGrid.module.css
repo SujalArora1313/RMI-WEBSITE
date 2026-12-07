@@ -1,0 +1,34 @@
+.filters { display: flex; justify-content: center; gap: 14px; margin-bottom: 52px; flex-wrap: wrap; }
+.filters button { background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 14px 40px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.9rem; color: var(--ink); transition: all 0.3s; }
+.filters button:hover { border-color: var(--red); color: var(--red); }
+.filters button.on { background: #121214; border-color: #121214; color: #fff; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; cursor: pointer; height: 100%; transition: transform 0.6s var(--ease), box-shadow 0.6s, border-color 0.4s; }
+.card:hover { transform: translateY(-8px); border-color: rgba(227, 6, 19, 0.4); box-shadow: var(--shadow); }
+.img { position: relative; aspect-ratio: 4 / 3; background: #fff; overflow: hidden; }
+.img img { width: 100%; height: 100%; object-fit: contain; padding: 18px; transition: transform 0.9s var(--ease); }
+.card:hover .img img { transform: scale(1.07); }
+.tag { position: absolute; top: 18px; left: 18px; background: #121214; color: #fff; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; padding: 9px 18px; border-radius: 999px; }
+.body { padding: 24px 28px 30px; }
+.body h3 { font-size: 1.35rem; margin-bottom: 10px; }
+.body p { color: var(--muted); font-size: 0.95rem; min-height: 3.3em; }
+.link { display: inline-flex; align-items: center; gap: 8px; color: var(--red); font-weight: 700; font-size: 0.9rem; }
+
+.modal { position: fixed; inset: 0; z-index: 90; background: rgba(15, 12, 12, 0.7); backdrop-filter: blur(8px); display: grid; place-items: center; padding: 20px; animation: fade 0.3s ease; }
+@keyframes fade { from { opacity: 0; } }
+.modalCard { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: min(960px, 100%); max-height: 92vh; overflow: auto; background: #fff; border-radius: 26px; }
+.modalImg { background: linear-gradient(135deg, #fff, #ffecec); display: grid; place-items: center; padding: 30px; }
+.modalImg img { max-height: 58vh; object-fit: contain; mix-blend-mode: multiply; }
+.modalBody { padding: 46px 40px; }
+.modalLabel { color: var(--red); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.74rem; margin-bottom: 10px; }
+.modalBody h3 { font-size: 2.1rem; margin-bottom: 14px; }
+.modalBody p { color: var(--muted); }
+.close { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: #121214; color: #fff; display: grid; place-items: center; z-index: 2; }
+.ticks { margin: 20px 0 30px; display: grid; gap: 10px; }
+.ticks li { padding-left: 28px; position: relative; font-size: 0.96rem; font-weight: 500; color: var(--ink); }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 16px; height: 3px; background: var(--red); border-radius: 2px; }
+
+@media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) { .modalCard { grid-template-columns: 1fr; } .modalBody { padding: 30px 26px; } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .filters button { padding: 12px 26px; } }

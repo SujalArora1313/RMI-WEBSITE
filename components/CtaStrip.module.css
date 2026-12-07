@@ -1,0 +1,6 @@
+.cta { padding: 84px 0; background: radial-gradient(circle at 90% 0%, rgba(255, 255, 255, 0.18), transparent 50%), linear-gradient(120deg, #b6000f, #e30613 70%); color: #fff; }
+.inner { display: flex; align-items: center; justify-content: space-between; gap: 36px; flex-wrap: wrap; }
+.cta h2 { color: #fff; max-width: 17ch; font-size: clamp(1.9rem, 4vw, 3rem); }
+.cta h2 em { color: #ffd9dc; }
+.label { text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.78rem; font-weight: 700; margin-bottom: 14px; color: #ffd9dc; }
+.actions { display: flex; gap: 14px; flex-wrap: wrap; }
