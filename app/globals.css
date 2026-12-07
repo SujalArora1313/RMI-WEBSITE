@@ -1,0 +1,48 @@
+/* Sirf shared basics: colors, reset, buttons. Har page ka CSS uske apne folder me hai. */
+:root {
+  --red: #e30613;
+  --red-dark: #b6000f;
+  --red-soft: #fdeeee;
+  --ink: #121214;
+  --text: #2a2a2e;
+  --muted: #62626a;
+  --line: rgba(18, 18, 20, 0.1);
+  --bg: #ffffff;
+  --bg-soft: #fdf6f5;
+  --radius: 22px;
+  --shadow: 0 20px 50px rgba(120, 20, 20, 0.12);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body), system-ui, sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, h4 { font-family: var(--font-head), system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); margin: 0; }
+p { margin: 0 0 1em; }
+em { font-style: italic; color: var(--red); }
+
+.container { width: min(1240px, 92%); margin-inline: auto; }
+.section { padding: clamp(64px, 9vw, 110px) 0; }
+.section-soft { background: var(--bg-soft); }
+.center { text-align: center; margin-top: 52px; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 30px; border-radius: 999px; border: 1.5px solid transparent; font-weight: 600; font-size: 0.95rem; transition: all 0.35s var(--ease); }
+.btn-red { background: var(--red); color: #fff; box-shadow: 0 12px 26px rgba(227, 6, 19, 0.28); }
+.btn-red:hover { background: var(--red-dark); transform: translateY(-2px); }
+.btn-outline { border-color: var(--red); color: var(--ink); background: rgba(255, 255, 255, 0.5); }
+.btn-outline:hover { background: var(--red); color: #fff; }
+.btn-white { background: #fff; color: var(--red); }
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25); }
+.btn-line-white { border-color: rgba(255, 255, 255, 0.7); color: #fff; }
+.btn-line-white:hover { background: #fff; color: var(--red); }
+
+/* scroll reveal */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
